@@ -1,7 +1,7 @@
 # LuluLab CLI
 
 ```sh
-npx @lululab/cli init
+npx lululab init
 ```
 
 ## English
@@ -11,12 +11,12 @@ opens browser authorization when needed, and checks credits, FFmpeg, and Skill
 installation. It uses `~/.agents/skills` when no supported agent is detected.
 After setup, open or restart your agent and ask it to use **LuluLab-Remix-Video**.
 
-Install all official Skills with `npx @lululab/cli init --all`. Select agents
+Install all official Skills with `npx lululab init --all`. Select agents
 explicitly with `--agent claude-code,codex` or repeat `--agent`. Supported IDs
 are `claude-code`, `codex`, `openclaw`, `cursor`, `antigravity`, and `agents`.
 
 Browser authorization requires the LuluLab `/cli-auth` page. If it is unavailable,
-run `npx @lululab/cli init --manual` and enter a key from the LuluLab API Keys page.
+run `npx lululab init --manual` and enter a key from the LuluLab API Keys page.
 Add `--force` to `init` to sign in again. The CLI saves the key in
 `~/.lululab/config.json`. An existing `LULULAB_API_KEY` takes precedence.
 
@@ -31,7 +31,7 @@ Add `--force` to `init` to sign in again. The CLI saves the key in
 也可多次传入 `--agent`。支持的 ID 见英文说明。
 
 浏览器授权依赖 LuluLab 的 `/cli-auth` 页面。页面不可用时，运行
-`npx @lululab/cli init --manual`，输入在 LuluLab API Keys 页面获取的 Key。
+`npx lululab init --manual`，输入在 LuluLab API Keys 页面获取的 Key。
 `init --force` 会重新登录。Key 保存在 `~/.lululab/config.json`，
 环境变量 `LULULAB_API_KEY` 优先生效。
 
@@ -39,12 +39,12 @@ Add `--force` to `init` to sign in again. The CLI saves the key in
 
 | Command | English | 中文 |
 | --- | --- | --- |
-| `npx @lululab/cli init` | Install, sign in, and diagnose | 安装、登录并体检 |
-| `npx @lululab/cli login [--manual]` | Sign in or enter a key | 登录或手动输入 Key |
-| `npx @lululab/cli logout` | Clear the saved local key | 清除本地保存的 Key |
-| `npx @lululab/cli whoami` | Show masked key, source, and credits | 查看脱敏 Key、来源和积分 |
-| `npx @lululab/cli skills list` | List official and installed Skills | 查看官方及已安装技能 |
-| `npx @lululab/cli skills add [name\|--all]` | Install one Skill or all Skills | 安装单个或全部技能 |
-| `npx @lululab/cli skills update` | Reinstall recorded Skills from GitHub | 从 GitHub 更新已记录的技能 |
-| `npx @lululab/cli doctor` | Check the local environment | 检查本地环境 |
-| `npx @lululab/cli --help` / `--version` | Show help or version | 查看帮助或版本 |
+| `npx lululab init` | Install, sign in, and diagnose | 安装、登录并体检 |
+| `npx lululab login [--manual]` | Sign in or enter a key | 登录或手动输入 Key |
+| `npx lululab logout` | Clear the saved local key | 清除本地保存的 Key |
+| `npx lululab whoami` | Show masked key, source, and credits | 查看脱敏 Key、来源和积分 |
+| `npx lululab skills list` | List official and installed Skills | 查看官方及已安装技能 |
+| `npx lululab skills add [name\|--all]` | Install one Skill or all Skills | 安装单个或全部技能 |
+| `npx lululab skills update` | Reinstall recorded Skills from GitHub | 从 GitHub 更新已记录的技能 |
+| `npx lululab doctor` | Check the local environment | 检查本地环境 |
+| `npx lululab --help` / `--version` | Show help or version | 查看帮助或版本 |
