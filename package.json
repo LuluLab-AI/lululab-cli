@@ -1,0 +1,11 @@
+{
+  "name": "@lululab/cli",
+  "version": "0.1.0",
+  "description": "Official CLI for LuluLab AI — install LuluLab Skills, sign in via browser, and verify your local video creation environment.",
+  "type": "module",
+  "engines": { "node": ">=20.0.0" },
+  "bin": { "lululab": "./bin/lululab.mjs" },
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public" },
+  "license": "MIT"
+}
