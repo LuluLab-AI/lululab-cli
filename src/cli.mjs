@@ -3,7 +3,7 @@ import { selectAgents } from './agents.mjs';
 import { browserLogin, fetchCredits, manualLogin } from './auth.mjs';
 import { clearApiKey, readInstalledSkills, resolveApiKey, resolveCredentials } from './config.mjs';
 import { doctor, listInstalledSkills, showAccount, supportedNode } from './doctor.mjs';
-import { addSkills, DEFAULT_SKILL, findSkill, OFFICIAL_SKILLS, updateSkills } from './skills.mjs';
+import { addSkills, findSkill, OFFICIAL_SKILLS, updateSkills } from './skills.mjs';
 
 const help = `LuluLab CLI
 
@@ -18,6 +18,8 @@ const help = `LuluLab CLI
   lululab --help | --version
 
 Running lululab without a command runs init.
+init and skills add install all 10 official Skills by default. --all is still accepted.
+skills add <name> installs one Skill.
 --agent accepts comma-separated IDs and may be repeated.
 Agents: claude-code, codex, openclaw, cursor, antigravity, agents
 `;
@@ -88,11 +90,15 @@ async function login(manual) {
 }
 
 async function install(options, name) {
-  const skill = name ? findSkill(name) : DEFAULT_SKILL;
-  if (!skill) throw new Error(`Unknown Skill. Available Skills: ${OFFICIAL_SKILLS.join(', ')}.`);
+  let skills = OFFICIAL_SKILLS;
+  if (name !== undefined) {
+    const skill = findSkill(name);
+    if (!skill) throw new Error(`Unknown Skill. Available Skills: ${OFFICIAL_SKILLS.join(', ')}.`);
+    skills = [skill];
+  }
   const agents = await selectAgents(options.agent);
   console.log(`Target agents: ${agents.map(agent => agent.id).join(', ')}`);
-  printInstalls(await addSkills(options.all ? OFFICIAL_SKILLS : [skill], agents, options));
+  printInstalls(await addSkills(skills, agents, options));
 }
 
 async function init(options) {
@@ -109,7 +115,7 @@ async function init(options) {
 
   if (!account) await login(options.manual);
   const healthy = await doctor(account);
-  console.log(`Open or restart your AI agent and ask it to use ${DEFAULT_SKILL}.`);
+  console.log('Open or restart your AI agent and ask it to use any installed LuluLab Skill (for example, LuluLab-Remix-Video).');
   return healthy ? 0 : 1;
 }
 
@@ -141,7 +147,7 @@ export async function main(args) {
     case 'whoami':
       return await showAccount() ? 0 : 1;
     case 'skills list':
-      console.log(`Available Skills (default: ${DEFAULT_SKILL}):`);
+      console.log('Available Skills (all installed by default):');
       for (const skill of OFFICIAL_SKILLS) console.log(`  ${skill}`);
       console.log('Installed Skills:');
       await listInstalledSkills(await readInstalledSkills());

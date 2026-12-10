@@ -33,7 +33,7 @@ async function onPath(command) {
 export async function listInstalledSkills(installed) {
   let healthy = true;
   if (!installed.length) {
-    console.log('No LuluLab Skills recorded. Run lululab skills add to install the default Skill.');
+    console.log('No LuluLab Skills recorded. Run lululab init or lululab skills add to install official Skills.');
     return false;
   }
   for (const { name, path } of installed) {

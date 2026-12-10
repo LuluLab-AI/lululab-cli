@@ -1,6 +1,6 @@
 {
   "name": "lululab",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Official CLI for LuluLab AI — install LuluLab Skills, sign in via browser, and verify your local video creation environment.",
   "type": "module",
   "engines": {
