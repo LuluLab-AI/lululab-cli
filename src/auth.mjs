@@ -219,10 +219,28 @@ export class CreditsError extends Error {
   }
 }
 
+function parseCreditCents(value) {
+  if (typeof value !== 'string' &&
+      (typeof value !== 'number' || !Number.isSafeInteger(Math.trunc(value)))) return null;
+  const text = String(value);
+  const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(text);
+  if (!match || match[0] !== text) return null;
+  const [, whole, fraction = ''] = match;
+  return BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0'));
+}
+
+function formatCreditCents(cents) {
+  const whole = cents / 100n;
+  const remainder = cents % 100n;
+  if (remainder === 0n) return String(whole);
+  const fraction = String(remainder).padStart(2, '0').replace(/0$/, '');
+  return `${whole}.${fraction}`;
+}
+
 export async function fetchCredits(apiKey, apiUrl = API_BASE_URL) {
   const url = endpoint(apiUrl, 'credits');
   const signal = AbortSignal.timeout(15_000);
-  let balance = 0n;
+  let balanceCents = 0n;
   let count = 0;
 
   for (let page = 1; page <= 10_000; page++) {
@@ -250,15 +268,15 @@ export async function fetchCredits(apiKey, apiUrl = API_BASE_URL) {
     }
 
     for (const account of result.items) {
-      const value = account?.creditsBalance;
-      if (!Number.isSafeInteger(value) && !(typeof value === 'string' && /^-?\d+$/.test(value))) {
+      const cents = parseCreditCents(account?.creditsBalanceExact ?? account?.creditsBalance);
+      if (cents === null) {
         throw new CreditsError('The LuluLab credits endpoint returned an invalid balance.');
       }
-      balance += BigInt(value);
+      balanceCents += cents;
     }
 
     count += result.items.length;
-    if (count >= total) return { balance, accounts: count };
+    if (count >= total) return { balance: formatCreditCents(balanceCents), accounts: count };
     if (!result.items.length) break;
   }
   throw new CreditsError('The LuluLab credits endpoint returned incomplete pagination.');
