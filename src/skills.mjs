@@ -185,9 +185,9 @@ async function createSkillDownloader(workspace) {
   }
 
   const archives = new Map();
-  return async (name, preferCollection) => {
+  return async name => {
     const repositories = name === DEFAULT_SKILL
-      ? (preferCollection ? [officialRepo, DEFAULT_SKILL] : [DEFAULT_SKILL, officialRepo])
+      ? [officialRepo, DEFAULT_SKILL]
       : [officialRepo];
 
     for (const repo of repositories) {
@@ -252,7 +252,7 @@ async function installSkill(source, name, skillsDir, commit) {
   }
 }
 
-async function installTargets(selectTargets, preferCollection) {
+async function installTargets(selectTargets) {
   return updateInstalledSkills(async (installed, save) => {
     const targets = selectTargets(installed);
     if (!targets.length) return [];
@@ -262,7 +262,7 @@ async function installTargets(selectTargets, preferCollection) {
       const download = await createSkillDownloader(workspace);
       const sources = new Map();
       for (const { name } of targets) {
-        if (!sources.has(name)) sources.set(name, await download(name, preferCollection));
+        if (!sources.has(name)) sources.set(name, await download(name));
       }
 
       const results = [];
@@ -282,9 +282,9 @@ async function installTargets(selectTargets, preferCollection) {
   });
 }
 
-export function addSkills(names, agents, { all = false } = {}) {
+export function addSkills(names, agents, _options = {}) {
   return installTargets(() => agents.flatMap(({ skillsDir }) =>
-    names.map(name => ({ name, skillsDir }))), all);
+    names.map(name => ({ name, skillsDir }))));
 }
 
 export function updateSkills(agents = Object.values(AGENTS)) {
@@ -292,5 +292,5 @@ export function updateSkills(agents = Object.values(AGENTS)) {
     const name = findSkill(entry.name);
     const agent = name && agents.find(({ skillsDir }) => join(skillsDir, name) === entry.path);
     return agent ? [{ name, skillsDir: agent.skillsDir }] : [];
-  }), false);
+  }));
 }
