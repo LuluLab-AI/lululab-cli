@@ -16,8 +16,6 @@ export const OFFICIAL_SKILLS = [
   'LuluLab-Product-Image',
   'LuluLab-Product-Image-Recreation',
   'LuluLab-Video-Translate',
-  'Lululab-brand-ad',
-  'Lululab-local-store',
   'Lululab-video-generation',
   'Lululab-image-generation',
   'Lululab-video-enhance',
